@@ -83,7 +83,7 @@ button{background:red;color:#fff;border:none;padding:12px;width:100%;font-size:1
 <div class="card" style="border-color:#25D366"><h2>📱 DOWNLOAD APP - APK</h2><p style="font-size:13px;color:#aaa">Wanula App ku Phone yo - Osobole okulaba nga tolina net?</p><button class="green" onclick="downloadAPK()">⬇️ DOWNLOAD VJ MANDE APP (APK)</button><p id="apkmsg" style="font-size:12px;color:#aaa"></p></div>
 <div class="paidbox"><h2>📋 ABASASUDDE - AKAPAPURA</h2><p style="font-size:13px;color:#aaa">Olukalala lw'abasasudde - Kirina pasiwadi yo yokka</p><input id="paidpass" type="password" placeholder="Teeka Pasiwadi yo..."><br><br><button onclick="openPaid()" style="background:#25D366">GULAWO AKAPAPURA 🔓</button><p id="paidmsg"></p><div id="paidpanel" style="display:none;text-align:left;margin-top:10px"><input id="paidname" placeholder="Erinnya - e.g. Kato"><br><br><input id="paidcode" placeholder="Code - e.g. kato84603573"><br><br><input id="paidplan" placeholder="Plan - e.g. 1 WEEK - 10000"><br><br><button onclick="addPaid()" style="background:#25D366">ONGERAMU OMUSASUZI ✅</button><p id="paidcount" style="text-align:center;font-size:13px;color:#aaa"></p><div id="paidlist"></div></div></div>
 </div>
-<div class="codebox" id="codebox"><h2>🔑 TEKA EMAIL NE CODE YO</h2><p style="color:#000;font-size:13px">Code ekola ku Email yo ne ku Simu yo yokka. Bw'ogiwa omulala, tegimukolera.</p><input id="myemail" type="text" placeholder="Email yo - e.g. muyisa2000@gmil.com" style="margin-bottom:10px"><br><input id="mycode" type="password" placeholder="Code yo - ••••••••"><br><br><button id="loginBtn" onclick="checkCode()" style="background:#000">YINGIRA ▶️</button><p id="msg"></p></div>
+<div class="codebox" id="codebox"><h2>🔑 TEKA EMAIL NE CODE YO</h2><p style="color:#000;font-size:13px">Code ekola ku Email yo ne ku Simu yo yokka. Bw'ogiwa omulala, tegimukolera.</p><input id="myemail" type="text" placeholder="Email yo" style="margin-bottom:10px"><br><input id="mycode" type="password" placeholder="Code yo - ••••••••"><br><br><button id="loginBtn" onclick="checkCode()" style="background:#000">YINGIRA ▶️</button><p id="msg"></p></div>
 <div id="moviesbox">
 <div id="playerbox" class="playerbox">
 <div id="videoarea" class="video-area">
@@ -112,7 +112,7 @@ button{background:red;color:#fff;border:none;padding:12px;width:100%;font-size:1
 <div class="admin"><h3>🔒 ADMIN - YO YOKKA</h3><input id="adminpass" type="password" placeholder="••••••••"><br><br><button onclick="openAdmin()">OPEN ADMIN</button><div id="adminpanel" style="display:none;margin-top:15px">
 <p style="font-size:13px;color:#aaa">KOLA CODE EMPYA - KU FIREBASE SERVER</p>
 <input id="newname" placeholder="Erinnya lya musasuzi - e.g. Kato"><br><br>
-<input id="newemail" placeholder="Email ye - e.g. muyisa2000@gmil.com"><br><br>
+<input id="newemail" placeholder="Email ye"><br><br>
 <select id="newplan">
 <option value="3|3 DAYS - 5000">3 DAYS - 5,000 UGX (Enaku 3)</option>
 <option value="7|1 WEEK - 10000">1 WEEK - 10,000 UGX (Enaku 7)</option>
@@ -123,7 +123,7 @@ button{background:red;color:#fff;border:none;padding:12px;width:100%;font-size:1
 <button onclick="addCode()" style="background:#25D366">ADD CODE ✅</button>
 <button onclick="genCode()" style="background:#272727">🎲 NKOLERE CODE</button>
 <p id="adminmsg"></p><div id="codelist"></div></div></div>
-<div class="support"><b>OBUYAMBI:</b> WhatsApp: 0705705817 &nbsp; <button onclick="shareApp()" style="width:auto;padding:8px 14px;font-size:12px;background:#272727;margin-top:8px">📤 SHARE APP</button><br><span style="font-size:12px;color:#aaa">Sasula: Airtel 0705705817 | MTN 0772870373 | Email: muyisa2000@gmil.com</span></div>
+<div class="support"><b>OBUYAMBI:</b> WhatsApp: 0705705817 &nbsp; <button onclick="shareApp()" style="width:auto;padding:8px 14px;font-size:12px;background:#272727;margin-top:8px">📤 SHARE APP</button><br><span style="font-size:12px;color:#aaa">Sasula: Airtel 0705705817 | MTN 0772870373</span></div>
 </div>
 <div id="searchoverlay" class="searchoverlay"><div class="search-top"><button onclick="closeSearch()">←</button><input id="searchinput" placeholder="🔍 Noonya... e.g. Alana, Antboy" oninput="doSearchOverlay()"><button onclick="clearSearch()">✕</button></div><div id="suggestBox" class="suggest"></div><div id="searchResults" class="search-results" style="display:none"></div></div>
 <script>
