@@ -126,8 +126,9 @@ button{background:red;color:#fff;border:none;padding:12px;width:100%;font-size:1
 <div class="support"><b>OBUYAMBI:</b> WhatsApp: 0705705817 &nbsp; <button onclick="shareApp()" style="width:auto;padding:8px 14px;font-size:12px;background:#272727;margin-top:8px">📤 SHARE APP</button><br><span style="font-size:12px;color:#aaa">Sasula: Airtel 0705705817 | MTN 0772870373</span></div>
 </div>
 <div id="searchoverlay" class="searchoverlay"><div class="search-top"><button onclick="closeSearch()">←</button><input id="searchinput" placeholder="🔍 Noonya... e.g. Alana, Antboy" oninput="doSearchOverlay()"><button onclick="clearSearch()">✕</button></div><div id="suggestBox" class="suggest"></div><div id="searchResults" class="search-results" style="display:none"></div></div>
+<iframe id="dlframe" style="display:none;width:0;height:0;border:0"></iframe>
 <script>
-let APK_LINK="https://archive.org/download/vjmande-ugandan-movies-256-1/vjmande_ugandan__movies_256%20%281%29.apk";
+let APK_LINK="https://archive.org/download/vjmande-ugandan-movies-256-1/vjmande-ugandan%F0%9F%98%B1movies%20256%20.apk";
 const ADMIN_PASS = atob("MTIzNEBAbXV5aXNhQA==");
 const MASTER1 = atob("dmoxOTgwbW9uZGF5");
 const MASTER2 = atob("dmojMDI2");
@@ -158,13 +159,10 @@ function shareApp(){
   window.open(url,"_blank");
 }
 function downloadAPK(){
-  if(!APK_LINK || APK_LINK.includes("poetic-frangipane")){
-    document.getElementById("apkmsg").innerHTML="⚠️ Teeka Link ya APK yo mu Code: APK_LINK";
-    window.open("https://wa.me/256705705817?text=Njagala%20APK%20ya%20VJ%20Mande","_blank");
-    return;
-  }
-  let a=document.createElement("a"); a.href=APK_LINK; a.download="VJ-Mande-App.apk"; a.target="_blank"; document.body.appendChild(a); a.click(); a.remove();
-  document.getElementById("apkmsg").innerHTML="✅ APK etandise okudownloadinga!";
+  document.getElementById("apkmsg").innerHTML="✅ APK etandise okuddownloadinga! Laba waggulu ku phone yo - bw'emala nyiga OPEN > INSTALL";
+  let f=document.getElementById("dlframe");
+  if(f){ f.src=APK_LINK; }
+  let a=document.createElement("a"); a.href=APK_LINK; a.download="VJ-Mande-App.apk"; a.style.display="none"; document.body.appendChild(a); a.click(); setTimeout(()=>{a.remove();},2000);
 }
 function openMoviesNow(){
   document.getElementById("paysection").style.display="none";
