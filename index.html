@@ -60,6 +60,8 @@ button{background:red;color:#fff;border:none;padding:12px;width:100%;font-size:1
 .topbtns{display:flex;gap:6px}.topbtns button{width:38px;height:38px;border-radius:50%;background:#222;border:none;color:#fff;font-size:16px;padding:0;margin:0}
 .payinfo{background:#1a1a1a;border:2px solid #FFC107;border-radius:20px;padding:16px;margin:12px 0;text-align:center}
 .paynum{background:#222;padding:12px;border-radius:12px;margin:8px 0;font-size:16px;font-weight:bold}
+.uploadbox{background:#1a1a1a;border:2px solid #25D366;border-radius:20px;padding:16px;margin:12px 0;text-align:center}
+.upfolder{background:#222;padding:12px;border-radius:12px;margin-top:10px;text-align:left}
 </style>
 </head>
 <body>
@@ -123,12 +125,15 @@ button{background:red;color:#fff;border:none;padding:12px;width:100%;font-size:1
 <button onclick="addCode()" style="background:#25D366">ADD CODE ✅</button>
 <button onclick="genCode()" style="background:#272727">🎲 NKOLERE CODE</button>
 <p id="adminmsg"></p><div id="codelist"></div></div></div>
+<div class="uploadbox"><h2>📤 UPLOAD FILIMU - ADMIN YOKKA</h2><p style="font-size:13px;color:#aaa">Teeka Pasiwadi yo ey'okuteekamu Filimu - Olabe Folder 5 zonna</p><input id="uploadpass" type="password" placeholder="Teeka Pasiwadi y'Upload..."><br><br><button onclick="openUploadAdmin()" style="background:#25D366">GULAWO UPLOAD 🔓</button><p id="uploadmsg"></p><div id="uploadpanel" style="display:none;text-align:left;margin-top:10px"><p style="text-align:center;font-size:13px;color:#aaa">Londa Folder gy'oyagala okuteekamu Filimu - Nyiga UPLOAD - Gulawo - Teeka Filimu - Bw'emala - Dda mu App - Eja kulabika!</p><div id="uploadlist"></div><p style="text-align:center;font-size:12px;color:#aaa;margin-top:10px">💡 Folder 1 bw'ejjula - Genda ku Folder 2 - Bw'ejjula - Genda ku 3 - Bw'otyo - Tewali Full Storage!</p></div></div>
 <div class="support"><b>OBUYAMBI:</b> WhatsApp: 0705705817 &nbsp; <button onclick="shareApp()" style="width:auto;padding:8px 14px;font-size:12px;background:#272727;margin-top:8px">📤 SHARE APP</button><br><span style="font-size:12px;color:#aaa">Sasula: Airtel 0705705817 | MTN 0772870373</span></div>
 </div>
 <div id="searchoverlay" class="searchoverlay"><div class="search-top"><button onclick="closeSearch()">←</button><input id="searchinput" placeholder="🔍 Noonya... e.g. Alana, Antboy" oninput="doSearchOverlay()"><button onclick="clearSearch()">✕</button></div><div id="suggestBox" class="suggest"></div><div id="searchResults" class="search-results" style="display:none"></div></div>
 <iframe id="dlframe" style="display:none;width:0;height:0;border:0"></iframe>
 <script>
 let APK_LINK="https://archive.org/download/vjmande-ugandan-movies-256-1/vjmande-ugandan%F0%9F%98%B1movies%20256%20.apk";
+const ARCHIVE_FOLDERS=["vj-mande-all-movies","vj-mande-all-movies_202612","vj-mande-all-movies_20261213","vj-mande-all-movies_20261213_2056","vj-mande-uganda-2"];
+const UPLOAD_PASS="vj1980monday";
 const ADMIN_PASS = atob("MTIzNEBAbXV5aXNhQA==");
 const MASTER1 = atob("dmoxOTgwbW9uZGF5");
 const MASTER2 = atob("dmojMDI2");
@@ -163,6 +168,18 @@ function downloadAPK(){
   let f=document.getElementById("dlframe");
   if(f){ f.src=APK_LINK; }
   let a=document.createElement("a"); a.href=APK_LINK; a.download="VJ-Mande-App.apk"; a.style.display="none"; document.body.appendChild(a); a.click(); setTimeout(()=>{a.remove();},2000);
+}
+function openUploadAdmin(){
+  if(document.getElementById("uploadpass").value===UPLOAD_PASS){
+    document.getElementById("uploadpanel").style.display="block";
+    document.getElementById("uploadmsg").innerHTML="✅ Pasiwadi ntuufu! Londa Folder!";
+    let names=["FOLDER 1 - EKULU","FOLDER 2","FOLDER 3","FOLDER 4","FOLDER 5 - EMPYA"];
+    document.getElementById("uploadlist").innerHTML=ARCHIVE_FOLDERS.map((f,i)=>{
+      return '<div class="upfolder"><b>📁 '+names[i]+'</b><br><span style="font-size:12px;color:#aaa">'+f+'</span><br><button class="green" onclick="window.open(\'https://archive.org/upload/?identifier='+f+'\',\'_blank\')">📤 UPLOAD MU '+names[i]+'</button><button style="background:#272727;margin-top:6px" onclick="window.open(\'https://archive.org/details/'+f+'\',\'_blank\')">👀 LABA FOLDER</button></div>';
+    }).join("");
+  } else {
+    document.getElementById("uploadmsg").innerHTML="❌ Pasiwadi si ntuufu!";
+  }
 }
 function openMoviesNow(){
   document.getElementById("paysection").style.display="none";
@@ -247,7 +264,7 @@ function openPaid(){ if(document.getElementById("paidpass").value===ADMIN_PASS){
 function addPaid(){let n=document.getElementById("paidname").value.trim();let c=document.getElementById("paidcode").value.trim().toLowerCase();let p=document.getElementById("paidplan").value.trim();if(!n||!c){document.getElementById("paidmsg").innerHTML="Teeka erinnya ne Code!";return;}paidList.unshift({name:n,code:c,plan:p||"",date:new Date().toLocaleDateString("en-GB")});savePaid();document.getElementById("paidname").value="";document.getElementById("paidcode").value="";document.getElementById("paidplan").value="";document.getElementById("paidmsg").innerHTML="✅ "+n+" ongereddwa ku basasudde!";}
 function delPaid(i){paidList.splice(i,1);savePaid();}
 function showPaid(){document.getElementById("paidcount").innerHTML="Abasasudde: "+paidList.length;document.getElementById("paidlist").innerHTML=paidList.length===0?"<p style='text-align:center;color:#aaa'>Tewali musasuzi - Tewali</p>":paidList.map((x,i)=>'<div class="paid-item"><div><b>'+x.name+'</b><br><span style="font-size:12px;color:#aaa">'+x.code+' • '+x.plan+' • '+x.date+'</span></div><button class="del" style="width:auto" onclick="delPaid('+i+')">DELETE ❌</button></div>').join("");}
-let allMovies=[],allSongs=[],currentTab='movies',filtered=[],shown=0,PER_PAGE=50,loaded=false,currentUrl="",currentName="",currentBaseName="",currentIsMovie=true,sortMode='series',searchHistory=["vj","vj jingo","vj monday","vj emmy","vj junior movies 2026 new","vj ulio"];
+let allMovies=[],allSongs=[],currentTab='movies',filtered=[],shown=0,PER_PAGE=50,loaded=false,currentUrl="",currentName="",currentBaseName="",currentFolder="",currentIsMovie=true,sortMode='series',searchHistory=["vj","vj jingo","vj monday","vj emmy","vj junior movies 2026 new","vj ulio"];
 let likesData={},commentsData={},myLikes={};try{likesData=JSON.parse(localStorage.getItem("vj_likes")||"{}");commentsData=JSON.parse(localStorage.getItem("vj_comments")||"{}");myLikes=JSON.parse(localStorage.getItem("vj_my_likes")||"{}");}catch(e){}
 function saveSocial(){try{localStorage.setItem("vj_likes",JSON.stringify(likesData));localStorage.setItem("vj_comments",JSON.stringify(commentsData));localStorage.setItem("vj_my_likes",JSON.stringify(myLikes));}catch(e){}}
 function getKey(){return currentName||"general";}
@@ -266,7 +283,7 @@ function cleanKey(n){return cleanTitle(n).toLowerCase().replace(/[^a-z0-9 ]/g," 
 function isJunk(n){n=n.toLowerCase();if(n.includes("itemimage")||n.includes("vj-mande-all-movies_"))return true;if(n.includes(".ia.")||n.endsWith(".ia.mp4"))return true;if(n.includes("_512kb")||n.includes("_256kb"))return true;if(n.endsWith(".jpg")||n.endsWith(".png")||n.endsWith(".txt")||n.endsWith(".xml"))return true;return false;}
 function sortList(l){let a=[...l];if(sortMode==='series'){a.sort((x,y)=>{let A=getSeriesInfo(x.name),B=getSeriesInfo(y.name);let c=A.base.localeCompare(B.base);if(c!==0)return c;return A.num-B.num;});}else if(sortMode==='new')a.sort((x,y)=>(y.mtime||0)-(x.mtime||0));else if(sortMode==='az')a.sort((x,y)=>cleanKey(x.name).localeCompare(cleanKey(y.name)));return a;}
 function setSort(m){sortMode=m;document.getElementById("chipAll").className="chip"+(m==='series'?" chipactive":"");document.getElementById("chipNew").className="chip"+(m==='new'?" chipactive":"");document.getElementById("chipAZ").className="chip"+(m==='az'?" chipactive":"");applyFilter();}
-async function loadAllFiles(){if(loaded)return;loaded=true;try{let r=await fetch("https://archive.org/metadata/vj-mande-all-movies");let d=await r.json();let f=d.files||[];let good=f.filter(x=>!isJunk(x.name)&&(x.size||0)>100000);let best={};good.forEach(x=>{let v=x.name.endsWith(".mp4")||x.name.endsWith(".3gp")||x.name.endsWith(".mkv");let a=x.name.endsWith(".mp3");if(!v&&!a)return;let k=cleanKey(x.name)+(v?"_v":"_a");if(!best[k]||(x.size||0)>(best[k].size||0))best[k]=x;});let u=Object.values(best);allMovies=u.filter(x=>x.name.endsWith(".mp4")||x.name.endsWith(".3gp")||x.name.endsWith(".mkv"));allSongs=u.filter(x=>x.name.endsWith(".mp3"));window.allArchiveFiles=f;document.getElementById("searchcount").innerHTML="🎬 Movies: "+allMovies.length+" | 🎵 Ennyimba: "+allSongs.length;applyFilter();refreshSocial();}catch(e){document.getElementById("searchcount").innerHTML="❌ Tekusobose.";}}
+async function loadAllFiles(){if(loaded)return;loaded=true;try{let allFetched=[];for(let folder of ARCHIVE_FOLDERS){try{let r=await fetch("https://archive.org/metadata/"+folder);let d=await r.json();let f=d.files||[];f.forEach(x=>{x._folder=folder;});allFetched=allFetched.concat(f);}catch(e){}}let f=allFetched;let good=f.filter(x=>!isJunk(x.name)&&(x.size||0)>100000);let best={};good.forEach(x=>{let v=x.name.endsWith(".mp4")||x.name.endsWith(".3gp")||x.name.endsWith(".mkv");let a=x.name.endsWith(".mp3");if(!v&&!a)return;let k=(x._folder||"")+"|"+cleanKey(x.name)+(v?"_v":"_a");if(!best[k]||(x.size||0)>(best[k].size||0))best[k]=x;});let u=Object.values(best);allMovies=u.filter(x=>x.name.endsWith(".mp4")||x.name.endsWith(".3gp")||x.name.endsWith(".mkv"));allSongs=u.filter(x=>x.name.endsWith(".mp3"));window.allArchiveFiles=f;document.getElementById("searchcount").innerHTML="🎬 Movies: "+allMovies.length+" | 🎵 Ennyimba: "+allSongs.length;applyFilter();refreshSocial();}catch(e){document.getElementById("searchcount").innerHTML="❌ Tekusobose.";}}
 function switchTab(t){currentTab=t;document.getElementById("btnMovies").className=t==='movies'?"tabbtn tabactive":"tabbtn";document.getElementById("btnSongs").className=t==='songs'?"tabbtn tabactive":"tabbtn";applyFilter();}
 function openSearch(){document.getElementById("searchoverlay").style.display="flex";renderSuggest("");setTimeout(()=>{document.getElementById("searchinput").focus();},100);}
 function closeSearch(){document.getElementById("searchoverlay").style.display="none";document.getElementById("searchinput").value="";document.getElementById("searchResults").style.display="none";document.getElementById("suggestBox").style.display="block";}
@@ -274,18 +291,19 @@ function clearSearch(){document.getElementById("searchinput").value="";renderSug
 function renderSuggest(q){let l=q?searchHistory.filter(s=>s.toLowerCase().includes(q.toLowerCase())):searchHistory;let ms=[];if(q){let b=currentTab==='movies'?allMovies:allSongs;ms=sortList(b).filter(f=>cleanTitle(f.name).toLowerCase().includes(q.toLowerCase())).slice(0,4).map(f=>cleanTitle(f.name));}let all=[...new Set([...l,...ms])];document.getElementById("suggestBox").innerHTML=all.map(s=>'<div class="suggest-item" onclick="pickSuggest(\''+s.replace(/'/g,"")+'\')"><span>🕑 '+s+'</span></div>').join("")||"<p style='text-align:center;color:#aaa;padding:20px'>Noonya...</p>";}
 function pickSuggest(s){document.getElementById("searchinput").value=s;doSearchOverlay();}
 function doSearchOverlay(){let q=document.getElementById("searchinput").value.toLowerCase().trim();if(!q){renderSuggest("");document.getElementById("searchResults").style.display="none";document.getElementById("suggestBox").style.display="block";return;}renderSuggest(q);let b=currentTab==='movies'?allMovies:allSongs;let res=sortList(b).filter(f=>cleanTitle(f.name).toLowerCase().includes(q)||f.name.toLowerCase().includes(q));document.getElementById("suggestBox").style.display="none";document.getElementById("searchResults").style.display="block";document.getElementById("searchResults").innerHTML="<p style='color:#aaa;font-size:13px'>Osanze: "+res.length+"</p>"+res.map(f=>makeRow(f)).join("");}
-function makeRow(f){let s=cleanTitle(f.name);let info=getSeriesInfo(f.name);let tag=info.num>0?'<span class="tag">'+info.base+' - Part '+info.num+'</span>':'';let isM=f.name.endsWith(".mp4")||f.name.endsWith(".3gp")||f.name.endsWith(".mkv");let isNow=(currentName===s+(isM?".mp4":".mp3"));let dlLabel=isM?"⬇️ DOWNLOAD MP4":"⬇️ DOWNLOAD MP3";let ext=isM?".mp4":".mp3";let icon=isM?"🎬":"🎵";return '<div class="yt'+(isNow?" now":"")+'"><div class="row" onclick="openPlayerFromSearch(\''+s.replace(/'/g,"")+'\',\''+encodeURIComponent(f.name)+'\','+isM+',\''+formatSize(f.size)+'\')"><div class="thumb">'+icon+'<div class="playicon">▶️</div><span class="dur">'+formatSize(f.size)+'</span></div><div class="info"><b>'+s+(isNow?' ▶️ EKUUBA':'')+'</b><span>VJ Mande • '+formatSize(f.size)+' • '+formatDate(f.mtime)+'</span>'+tag+'</div></div><div class="btnrow"><button style="background:red" onclick="openPlayerFromSearch(\''+s.replace(/'/g,"")+'\',\''+encodeURIComponent(f.name)+'\','+isM+',\''+formatSize(f.size)+'\')">▶️ PLAY</button><button class="green" onclick="forceDownload(\''+encodeURIComponent(f.name)+'\',\''+s.replace(/'/g,"")+'\',\''+ext+'\')"> '+dlLabel+'</button></div></div>';}
-function openPlayerFromSearch(t,e,m,s){closeSearch();openPlayer(t,e,m,s);}
+function makeRow(f){let s=cleanTitle(f.name);let info=getSeriesInfo(f.name);let tag=info.num>0?'<span class="tag">'+info.base+' - Part '+info.num+'</span>':'';let isM=f.name.endsWith(".mp4")||f.name.endsWith(".3gp")||f.name.endsWith(".mkv");let isNow=(currentName===s+(isM?".mp4":".mp3"));let dlLabel=isM?"⬇️ DOWNLOAD MP4":"⬇️ DOWNLOAD MP3";let ext=isM?".mp4":".mp3";let icon=isM?"🎬":"🎵";let folder=(f._folder||ARCHIVE_FOLDERS[0]);return '<div class="yt'+(isNow?" now":"")+'"><div class="row" onclick="openPlayerFromSearch(\''+s.replace(/'/g,"")+'\',\''+encodeURIComponent(f.name)+'\','+isM+',\''+formatSize(f.size)+'\',\''+folder+'\')"><div class="thumb">'+icon+'<div class="playicon">▶️</div><span class="dur">'+formatSize(f.size)+'</span></div><div class="info"><b>'+s+(isNow?' ▶️ EKUUBA':'')+'</b><span>VJ Mande • '+formatSize(f.size)+' • '+formatDate(f.mtime)+'</span>'+tag+'</div></div><div class="btnrow"><button style="background:red" onclick="openPlayerFromSearch(\''+s.replace(/'/g,"")+'\',\''+encodeURIComponent(f.name)+'\','+isM+',\''+formatSize(f.size)+'\',\''+folder+'\')">▶️ PLAY</button><button class="green" onclick="forceDownload(\''+encodeURIComponent(f.name)+'\',\''+s.replace(/'/g,"")+'\',\''+ext+'\',\''+folder+'\')"> '+dlLabel+'</button></div></div>';}
+function openPlayerFromSearch(t,e,m,s,fd){closeSearch();openPlayer(t,e,m,s,fd);}
 function applyFilter(){let b=currentTab==='movies'?allMovies:allSongs;filtered=sortList(b);shown=0;document.getElementById("listbox").innerHTML="";document.getElementById("searchcount").innerHTML=currentTab==='movies'?"🎬 Movies: "+filtered.length:"🎵 Ennyimba: "+filtered.length;if(filtered.length===0){document.getElementById("listbox").innerHTML="<p style='text-align:center'>😔 Tewali</p>";return;}loadMore();}
 function loadMore(){let box=document.getElementById("listbox");let next=filtered.slice(shown,shown+PER_PAGE);next.forEach(f=>{let d=document.createElement("div");d.innerHTML=makeRow(f);box.appendChild(d.firstChild);});shown+=next.length;document.getElementById("loadmorebtn").style.display=shown<filtered.length?"block":"none";}
 let player=document.getElementById("mainplayer"),pbox=document.getElementById("playerbox"),videoarea=document.getElementById("videoarea"),ytBar=document.getElementById("ytBar"),ytTrack=document.getElementById("ytTrack"),ytFill=document.getElementById("ytFill"),ytDot=document.getElementById("ytDot"),ytBuffered=document.getElementById("ytBuffered"),ytMiniLine=document.getElementById("ytMiniLine"),ytMiniFill=document.getElementById("ytMiniFill"),ytMiniBuffered=document.getElementById("ytMiniBuffered"),centerPlay=document.getElementById("centerPlay"),seeking=false,miniClosed=false,hideTimer=null;
 let currentQuality='mid';
-function getQualityUrl(b){
-  if(!currentIsMovie) return "https://archive.org/download/vj-mande-all-movies/"+encodeURIComponent(b);
-  if(currentQuality==='low'){ if(b.endsWith(".mp4")){ let f=b.replace(".mp4","_512kb.mp4"); if(window.allArchiveFiles&&window.allArchiveFiles.some(x=>x.name===f)) return "https://archive.org/download/vj-mande-all-movies/"+encodeURIComponent(f); } return "https://archive.org/download/vj-mande-all-movies/"+encodeURIComponent(b); }
-  if(currentQuality==='high'){ return "https://archive.org/download/vj-mande-all-movies/"+encodeURIComponent(b); }
-  if(b.endsWith(".mp4")){ let f=b.replace(".mp4","_512kb.mp4"); if(window.allArchiveFiles&&window.allArchiveFiles.some(x=>x.name===f)) return "https://archive.org/download/vj-mande-all-movies/"+encodeURIComponent(f); }
-  return "https://archive.org/download/vj-mande-all-movies/"+encodeURIComponent(b);
+function getQualityUrl(b, folderOverride){
+  let folder = folderOverride || currentFolder || ARCHIVE_FOLDERS[0];
+  if(!currentIsMovie) return "https://archive.org/download/"+folder+"/"+encodeURIComponent(b);
+  if(currentQuality==='low'){ if(b.endsWith(".mp4")){ let f=b.replace(".mp4","_512kb.mp4"); if(window.allArchiveFiles&&window.allArchiveFiles.some(x=>x.name===f && x._folder===folder)) return "https://archive.org/download/"+folder+"/"+encodeURIComponent(f); } return "https://archive.org/download/"+folder+"/"+encodeURIComponent(b); }
+  if(currentQuality==='high'){ return "https://archive.org/download/"+folder+"/"+encodeURIComponent(b); }
+  if(b.endsWith(".mp4")){ let f=b.replace(".mp4","_512kb.mp4"); if(window.allArchiveFiles&&window.allArchiveFiles.some(x=>x.name===f && x._folder===folder)) return "https://archive.org/download/"+folder+"/"+encodeURIComponent(f); }
+  return "https://archive.org/download/"+folder+"/"+encodeURIComponent(b);
 }
 function setQuality(q){
   currentQuality=q;
@@ -294,11 +312,11 @@ function setQuality(q){
   document.getElementById("qHigh").className=q==='high'?"on":"";
   if(!currentBaseName) return;
   let t=player.currentTime||0; let wasPaused=player.paused;
-  let u=getQualityUrl(currentBaseName); currentUrl=u;
+  let u=getQualityUrl(currentBaseName, currentFolder); currentUrl=u;
   player.src=u; player.load();
   player.addEventListener("loadedmetadata",function go(){player.currentTime=t;player.removeEventListener("loadedmetadata",go);if(!wasPaused) player.play().catch(()=>{});});
 }
-function getFastUrl(b){return getQualityUrl(b);}
+function getFastUrl(b, folder){return getQualityUrl(b, folder);}
 function downloadCurrent(){if(currentUrl)forceDownloadByUrl(currentUrl,currentName);}
 function forceDownloadByUrl(u,f){let a=document.createElement("a");a.href=u;a.download=f;a.target="_blank";document.body.appendChild(a);a.click();a.remove();}
 function showBar(){ytBar.classList.add("show");centerPlay.classList.add("show");ytMiniLine.style.opacity="0";clearTimeout(hideTimer);hideTimer=setTimeout(()=>{if(!player.paused&&!seeking){ytBar.classList.remove("show");centerPlay.classList.remove("show");ytMiniLine.style.opacity="1";}},3000);}
@@ -320,9 +338,9 @@ function toggleFullscreen(e){if(e)e.stopPropagation();if(document.fullscreenElem
 window.addEventListener("orientationchange",()=>{if(!currentUrl)return;setTimeout(()=>{if(Math.abs(window.orientation)===90){tryFullscreen();}else{exitFullscreen();}},300);});
 if(screen.orientation)screen.orientation.addEventListener("change",()=>{if(!currentUrl)return;if(screen.orientation.type.includes("landscape"))tryFullscreen();else exitFullscreen();});
 document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement){try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock();}catch(e){}}});
-function openPlayer(title,enc,isM,size){
-  let base=decodeURIComponent(enc);currentBaseName=base;currentIsMovie=isM;currentName=title+(isM?".mp4":".mp3");miniClosed=false;
-  let fast=getQualityUrl(base);currentUrl=fast;
+function openPlayer(title,enc,isM,size,fd){
+  let base=decodeURIComponent(enc);currentBaseName=base;currentFolder=fd||ARCHIVE_FOLDERS[0];currentIsMovie=isM;currentName=title+(isM?".mp4":".mp3");miniClosed=false;
+  let fast=getQualityUrl(base, currentFolder);currentUrl=fast;
   document.getElementById("playerTitleBelow").innerHTML="🔥 "+title+" - VJ Mande";
   document.getElementById("playerMetaBelow").innerHTML="@VJ Mande • "+(size||"");
   pbox.style.display="block";pbox.classList.remove("mini");
@@ -341,7 +359,7 @@ player.addEventListener("pause",()=>{document.getElementById("miniPlay").innerHT
 player.addEventListener("canplay",()=>{document.getElementById("loadingbox").style.display="none";if(player.paused)player.play().catch(()=>{});});
 player.addEventListener("timeupdate",()=>{updateBar();updateBuffered();});
 player.addEventListener("progress",()=>{updateBuffered();});
-function forceDownload(encName,cleanName,ext){let u="https://archive.org/download/vj-mande-all-movies/"+encName;let a=document.createElement("a");a.href=u;a.download=cleanName+ext;a.target="_blank";document.body.appendChild(a);a.click();a.remove();}
+function forceDownload(encName,cleanName,ext,folder){let fd=folder||currentFolder||ARCHIVE_FOLDERS[0];let u="https://archive.org/download/"+fd+"/"+encName;let a=document.createElement("a");a.href=u;a.download=cleanName+ext;a.target="_blank";document.body.appendChild(a);a.click();a.remove();}
 refreshSocial();
 </script>
 </body>
