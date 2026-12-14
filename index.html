@@ -125,14 +125,15 @@ button{background:red;color:#fff;border:none;padding:12px;width:100%;font-size:1
 <button onclick="addCode()" style="background:#25D366">ADD CODE ✅</button>
 <button onclick="genCode()" style="background:#272727">🎲 NKOLERE CODE</button>
 <p id="adminmsg"></p><div id="codelist"></div></div></div>
-<div class="uploadbox"><h2>📤 UPLOAD FILIMU - ADMIN YOKKA</h2><p style="font-size:13px;color:#aaa">Teeka Pasiwadi yo ey'okuteekamu Filimu - Olabe Folder 5 zonna</p><input id="uploadpass" type="password" placeholder="Teeka Pasiwadi y'Upload..."><br><br><button onclick="openUploadAdmin()" style="background:#25D366">GULAWO UPLOAD 🔓</button><p id="uploadmsg"></p><div id="uploadpanel" style="display:none;text-align:left;margin-top:10px"><p style="text-align:center;font-size:13px;color:#aaa">Londa Folder gy'oyagala okuteekamu Filimu - Nyiga UPLOAD - Gulawo - Teeka Filimu - Bw'emala - Dda mu App - Eja kulabika!</p><div id="uploadlist"></div><p style="text-align:center;font-size:12px;color:#aaa;margin-top:10px">💡 Folder 1 bw'ejjula - Genda ku Folder 2 - Bw'ejjula - Genda ku 3 - Bw'otyo - Tewali Full Storage!</p></div></div>
+<div class="uploadbox"><h2>📤 UPLOAD FILIMU - ADMIN YOKKA</h2><p style="font-size:13px;color:#aaa">Teeka Pasiwadi yo ey'okuteekamu Filimu - Olabe Folder 6 zonna</p><input id="uploadpass" type="password" placeholder="Teeka Pasiwadi y'Upload..."><br><br><button onclick="openUploadAdmin()" style="background:#25D366">GULAWO UPLOAD 🔓</button><p id="uploadmsg"></p><div id="uploadpanel" style="display:none;text-align:left;margin-top:10px"><p style="text-align:center;font-size:13px;color:#aaa">Londa Folder gy'oyagala - Nyiga GULAWO - Olaba EDIT ne UPLOAD - Teeka Filimu!</p><div id="uploadlist"></div><p style="text-align:center;font-size:12px;color:#aaa;margin-top:10px">💡 Folder 1 bw'ejjula - Genda ku Folder 2 - Bw'ejjula - Genda ku 3 - Bw'otyo!</p></div></div>
 <div class="support"><b>OBUYAMBI:</b> WhatsApp: 0705705817 &nbsp; <button onclick="shareApp()" style="width:auto;padding:8px 14px;font-size:12px;background:#272727;margin-top:8px">📤 SHARE APP</button><br><span style="font-size:12px;color:#aaa">Sasula: Airtel 0705705817 | MTN 0772870373</span></div>
 </div>
 <div id="searchoverlay" class="searchoverlay"><div class="search-top"><button onclick="closeSearch()">←</button><input id="searchinput" placeholder="🔍 Noonya... e.g. Alana, Antboy" oninput="doSearchOverlay()"><button onclick="clearSearch()">✕</button></div><div id="suggestBox" class="suggest"></div><div id="searchResults" class="search-results" style="display:none"></div></div>
 <iframe id="dlframe" style="display:none;width:0;height:0;border:0"></iframe>
 <script>
 let APK_LINK="https://archive.org/download/vjmande-ugandan-movies-256-1/vjmande-ugandan%F0%9F%98%B1movies%20256%20.apk";
-const ARCHIVE_FOLDERS=["vj-mande-all-movies","vj-mande-all-movies_202612","vj-mande-all-movies_20261213","vj-mande-all-movies_20261213_2056","vj-mande-uganda-2"];
+const ARCHIVE_FOLDERS=["vj-mande-all-movies","vj-mande-all-movies_202612","vj-mande-all-movies_20261213","vj-mande-all-movies_20261213_2056","vj-mande-uganda-2","video.-guru-20261213-134316801"];
+const ARCHIVE_LINKS=["https://archive.org/details/vj-mande-all-movies","https://archive.org/details/vj-mande-all-movies_202612","https://archive.org/details/vj-mande-all-movies_20261213","https://archive.org/details/vj-mande-all-movies_20261213_2056","https://archive.org/details/vj-mande-uganda-2","https://archive.org/details/video.-guru-20261213-134316801"];
 const UPLOAD_PASS="vj1980monday";
 const ADMIN_PASS = atob("MTIzNEBAbXV5aXNhQA==");
 const MASTER1 = atob("dmoxOTgwbW9uZGF5");
@@ -173,9 +174,10 @@ function openUploadAdmin(){
   if(document.getElementById("uploadpass").value===UPLOAD_PASS){
     document.getElementById("uploadpanel").style.display="block";
     document.getElementById("uploadmsg").innerHTML="✅ Pasiwadi ntuufu! Londa Folder!";
-    let names=["FOLDER 1 - EKULU","FOLDER 2","FOLDER 3","FOLDER 4","FOLDER 5 - EMPYA"];
+    let names=["FOLDER 1 - EKULU","FOLDER 2","FOLDER 3","FOLDER 4","FOLDER 5","FOLDER 6 - EMPYA"];
     document.getElementById("uploadlist").innerHTML=ARCHIVE_FOLDERS.map((f,i)=>{
-      return '<div class="upfolder"><b>📁 '+names[i]+'</b><br><span style="font-size:12px;color:#aaa">'+f+'</span><br><button class="green" onclick="window.open(\'https://archive.org/upload/?identifier='+f+'\',\'_blank\')">📤 UPLOAD MU '+names[i]+'</button><button style="background:#272727;margin-top:6px" onclick="window.open(\'https://archive.org/details/'+f+'\',\'_blank\')">👀 LABA FOLDER</button></div>';
+      let realLink=ARCHIVE_LINKS[i];
+      return '<div class="upfolder"><b>📁 '+names[i]+'</b><br><span style="font-size:12px;color:#aaa">'+realLink+'</span><br><button class="green" onclick="window.open(\''+realLink+'\',\'_blank\')">📤 GULAWO FOLDER - EDIT / UPLOAD</button><button style="background:#272727;margin-top:6px" onclick="window.open(\''+realLink+'\',\'_blank\')">👀 LABA FOLDER</button></div>';
     }).join("");
   } else {
     document.getElementById("uploadmsg").innerHTML="❌ Pasiwadi si ntuufu!";
