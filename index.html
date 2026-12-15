@@ -96,7 +96,8 @@ button{background:red;color:#fff;border:none;padding:12px;width:100%;font-size:1
 <button id="miniPlay" class="mini-play" onclick="toggleMiniPlay()">⏸️</button>
 </div>
 <div class="pinfo"><b id="playerTitleBelow">👇 Londa filimu wansi</b><span id="playerMetaBelow" style="font-size:12px;color:#aaa">VJ Mande Uganda - 🔆 Screen Tezikira</span>
-<div class="qrow"><button id="qLow" onclick="setQuality('low')">📶 LOW - 3GP / Fast</button><button id="qMid" class="on" onclick="setQuality('mid')">🎬 MEDIUM</button><button id="qHigh" onclick="setQuality('high')">✨ HIGH - Original</button></div>
+<div class="qrow"><button id="qLow" class="on" onclick="setQuality('low')">⚡ LOW - FAST - Mangu</button><button id="qMid" onclick="setQuality('mid')">🎬 MEDIUM</button><button id="qHigh" onclick="setQuality('high')">✨ HIGH - Original</button></div>
+<div class="qrow"><button id="s1" class="on" onclick="setSpeed(1)">⏩ SPEED 1x - Normal</button><button id="s15" onclick="setSpeed(1.5)">⏩⏩ 1.5x - Mangu</button><button id="s2" onclick="setSpeed(2)">⏩⏩⏩ 2x - Mangu Nyo</button></div>
 <div class="like-row"><div class="pill"><button id="likeBtn" onclick="doLike()">👍 <span id="likeCount">0</span></button><button id="dislikeBtn" onclick="doDislike()">👎 <span id="dislikeCount">0</span></button></div><button class="apill" onclick="shareApp()">📤 SHARE</button><button class="apill" id="dlTopBtn" onclick="downloadCurrent()">⬇️ DOWNLOAD MP4</button></div></div>
 <div class="cbox"><b>💬 Community - Comments <span id="commentCount">0</span></b><div class="crow"><div class="cav">😊</div><input id="commentInput" class="cinput" placeholder="Add a comment..."><button class="cbtn green" onclick="addComment()">Send</button></div><div id="commentList"></div></div>
 </div>
@@ -105,8 +106,6 @@ button{background:red;color:#fff;border:none;padding:12px;width:100%;font-size:1
 <p class="count" id="searchcount">⏳ Nkutegereza...</p>
 <div id="listbox"></div>
 <button id="loadmorebtn" class="green" onclick="loadMore()" style="display:none">LOAD MORE ⬇️</button>
-
-<!-- ===== UPLOAD FILIMU - LINK 8 ZOKKA - NGA MU VIDEO ===== -->
 <div class="uploadbox">
 <h2>📤 UPLOAD FILIMU - LINK 8 ZOKKA - TEWALI KEY!</h2>
 <p style="font-size:13px;color:#aaa">Nyiga ku Button - Link yennyini egenda - Teeka Movie Dda - Tewali Key!</p>
@@ -115,16 +114,7 @@ button{background:red;color:#fff;border:none;padding:12px;width:100%;font-size:1
 <p id="uploadMsg" style="font-size:13px;color:#aaa"></p>
 <div id="uploadFolders" style="display:none;text-align:left"></div>
 </div>
-
-<!-- ===== YOUTUBE - NE PASSWORD ENKWEKE ===== -->
-<div class="uploadbox" style="border-color:#FF0000">
-<h2>▶️ YOUTUBE - NE PASSWORD</h2>
-<p style="font-size:13px;color:#aaa">Teeka Pasiwadi y'Upload - Ogulewo YouTube - Upload tekoma!</p>
-<input id="ytPass" type="password" placeholder="Teeka Pasiwadi y'YouTube...">
-<button onclick="openYouTubeLocked()" style="background:#FF0000">▶️ GULAWO YOUTUBE 🔓</button>
-<p id="ytMsg" style="font-size:13px;color:#aaa"></p>
-</div>
-
+<!-- YOUTUBE BOX - JAMMU DDALA - TEWALI NA KIMU WANO -->
 </div>
 <div class="admin"><h3>🔒 ADMIN - YO YOKKA</h3><input id="adminpass" type="password" placeholder="••••••••"><br><br><button onclick="openAdmin()">OPEN ADMIN</button><div id="adminpanel" style="display:none;margin-top:15px"><p style="font-size:13px;color:#aaa">KOLA CODE EMPYA - KU FIREBASE SERVER</p><input id="newname" placeholder="Erinnya lya musasuzi - e.g. Kato"><br><br><input id="newemail" placeholder="Email ye"><br><br><select id="newplan"><option value="3|3 DAYS - 5000">3 DAYS - 5,000 UGX (Enaku 3)</option><option value="7|1 WEEK - 10000">1 WEEK - 10,000 UGX (Enaku 7)</option><option value="21|3 WEEKS - 26000">3 WEEKS - 26,000 UGX (Enaku 21)</option><option value="30|OMWEZI 1 - 33000">OMWEZI 1 - 33,000 UGX (Enaku 30)</option></select><br><br><input id="newcode" placeholder="Teeka Code - e.g. kato84603573 oba leka nkukolere"><br><br><button onclick="addCode()" style="background:#25D366">ADD CODE ✅</button><button onclick="genCode()" style="background:#272727">🎲 NKOLERE CODE</button><p id="adminmsg"></p><div id="codelist"></div></div></div>
 <div class="support"><b>OBUYAMBI:</b> WhatsApp: 0705705817 &nbsp; <button onclick="shareApp()" style="width:auto;padding:8px 14px;font-size:12px;background:#272727;margin-top:8px">📤 SHARE APP</button><br><span style="font-size:12px;color:#aaa">Sasula: Airtel 0705705817 | MTN 0772870373</span></div>
@@ -134,24 +124,17 @@ button{background:red;color:#fff;border:none;padding:12px;width:100%;font-size:1
 <script>
 let APK_LINK="https://archive.org/download/vjmande-ugandan-movies-256-1/vjmande-ugandan%F0%9F%98%B1movies%20256%20.apk";
 let APK_LINK2="https://apkpure.com/vj-mande-ugandan-movies/com.webapp.vjmandeuganda";
-
-// ===== LINK 8 ENTUFU - NGA BWEZIRABIKA MU VIDEO =====
 const ARCHIVE_FOLDERS=["vj-mande-all-movies","vj-mande-all-movies_202612","vj-mande-all-movies_20261213","vj-mande-all-movies_20261213_2056","vj-mande-uganda-2","video.-guru-20261213-134316801","video.-guru-20261213-134316801_202612","video.-guru-20261213-134316801_20261214"];
 const FOLDER_NAMES=["FOLDER 1 - EKULU","FOLDER 2","FOLDER 3","FOLDER 4","FOLDER 5","FOLDER 6","FOLDER 7","FOLDER 8"];
 function trueUploadLink(id){ return "https://archive.org/upload?identifier="+id; }
 function trueViewLink(id){ return "https://archive.org/details/"+id; }
-
-// ===== PASSWORD ENKWEKE - TEZIRABIKA MU CODE - atob =====
 const ADMIN_PASS = atob("MTIzNEBAbXV5aXNhQA==");
-const UPLOAD_PASS = atob("MTIzNEBAbXV5aXNhQA=="); // Password y'Upload - Yeemu ne Admin - Enkweke
-const YOUTUBE_PASS = atob("MTIzNEBAbXV5aXNhQA=="); // Password y'YouTube - Yeemu - Enkweke
+const UPLOAD_PASS = atob("MTIzNEBAbXV5aXNhQA==");
 const MASTER1 = atob("dmoxOTgwbW9uZGF5");
 const MASTER2 = atob("dmojMDI2");
 const firebaseConfig = { apiKey: "AIzaSyCofucdzmKzL68f4PWvqORUu0mjerDcWrk", authDomain: "vj-mande.firebaseapp.com", projectId: "vj-mande", storageBucket: "vj-mande.firebasestorage.app", messagingSenderId: "41619208117", appId: "1:41619208117:web:37465922415e51dddfcbfc", measurementId: "G-3QNQ60HDFY" };
 let db=null;
 try{ if(typeof firebase!=="undefined" && firebase.initializeApp){ firebase.initializeApp(firebaseConfig); db = firebase.firestore(); } }catch(e){ db=null; }
-
-// ===== SCREEN TEZIKIRA =====
 let wakeLock=null; let wakeLockVideo=null; let myWakeLock=null;
 async function keepScreenOn(){ try{ if('wakeLock' in navigator){ if(wakeLock) return; wakeLock = await navigator.wakeLock.request('screen'); wakeLock.addEventListener('release', ()=>{ wakeLock=null; }); let b=document.getElementById("wakeBadge"); if(b){ b.style.display="block"; } } }catch(e){} try{ if(!wakeLockVideo){ wakeLockVideo=document.createElement("video"); wakeLockVideo.setAttribute("playsinline",""); wakeLockVideo.setAttribute("muted",""); wakeLockVideo.muted=true; wakeLockVideo.loop=true; wakeLockVideo.style.cssText="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;z-index:-1;"; wakeLockVideo.src="data:video/mp4;base64,[STRIPPED]"; document.body.appendChild(wakeLockVideo); wakeLockVideo.play().catch(()=>{}); } }catch(e){} }
 async function screenTezikira(){ try{ if('wakeLock' in navigator){ myWakeLock = await navigator.wakeLock.request('screen'); document.getElementById("wakeBadge").style.display="block"; document.getElementById("wakeBadge").innerHTML="🔆 SCREEN TEZIKIRA - Upload + YouTube Bigenda!"; myWakeLock.addEventListener('release', ()=>{ setTimeout(screenTezikira, 1000); }); } }catch(e){} keepScreenOn(); }
@@ -160,8 +143,6 @@ document.addEventListener("visibilitychange", async ()=>{ if(document.visibility
 document.addEventListener("click", ()=>{ screenTezikira(); }, {passive:true});
 document.addEventListener("touchstart", ()=>{ screenTezikira(); }, {passive:true});
 setInterval(()=>{ if(!wakeLock) keepScreenOn(); }, 15000); keepScreenOn();
-
-// ===== GULAWO LINK 8 - NE PASSWORD ENKWEKE =====
 function openUploadLinks(){
   let p = document.getElementById("uploadPass").value;
   if(p !== UPLOAD_PASS){ document.getElementById("uploadMsg").innerHTML="❌ Pasiwadi si ntuufu!"; return; }
@@ -176,17 +157,6 @@ function openUploadLinks(){
 }
 function openTrueUpload(id){ screenTezikira(); window.open(trueUploadLink(id), "_blank"); }
 function openTrueView(id){ screenTezikira(); window.open(trueViewLink(id), "_blank"); }
-
-// ===== YOUTUBE - NE PASSWORD ENKWEKE =====
-function openYouTubeLocked(){
-  let p = document.getElementById("ytPass").value;
-  if(p !== YOUTUBE_PASS){ document.getElementById("ytMsg").innerHTML="❌ Pasiwadi y'YouTube si ntuufu!"; return; }
-  screenTezikira();
-  document.getElementById("ytMsg").innerHTML="✅ YouTube egudde! Upload esigala!";
-  window.open("https://www.youtube.com", "_blank");
-}
-function openYouTube(){ openYouTubeLocked(); }
-
 function getDeviceId(){ let id = localStorage.getItem("vj_device_id"); if(!id){ id = "DEV-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,8).toUpperCase(); localStorage.setItem("vj_device_id", id); } return id; }
 function shareApp(){ let text="🔥 VJ MANDE UGANDA APP! Filimu zonna! Download wano: "+APK_LINK2+" - WhatsApp: 0705705817"; let url="https://wa.me/?text="+encodeURIComponent(text); window.open(url,"_blank"); }
 function downloadAPK(){ document.getElementById("apkmsg").innerHTML="✅ APK etandise okuddownloadinga!"; let f=document.getElementById("dlframe"); if(f){ f.src=APK_LINK; } let a=document.createElement("a"); a.href=APK_LINK; a.download="VJ-Mande-App.apk"; a.style.display="none"; document.body.appendChild(a); a.click(); setTimeout(()=>{a.remove();},2000); }
@@ -238,9 +208,11 @@ function openPlayerFromSearch(t,e,m,s,fd){closeSearch();openPlayer(t,e,m,s,fd);}
 function applyFilter(){let b=currentTab==='movies'?allMovies:allSongs;filtered=sortList(b);shown=0;document.getElementById("listbox").innerHTML="";document.getElementById("searchcount").innerHTML=currentTab==='movies'?"🎬 Movies: "+filtered.length:"🎵 Ennyimba: "+filtered.length;if(filtered.length===0){document.getElementById("listbox").innerHTML="<p style='text-align:center'>😔 Tewali</p>";return;}loadMore();}
 function loadMore(){let box=document.getElementById("listbox");let next=filtered.slice(shown,shown+PER_PAGE);next.forEach(f=>{let d=document.createElement("div");d.innerHTML=makeRow(f);box.appendChild(d.firstChild);});shown+=next.length;document.getElementById("loadmorebtn").style.display=shown<filtered.length?"block":"none";}
 let player=document.getElementById("mainplayer"),pbox=document.getElementById("playerbox"),videoarea=document.getElementById("videoarea"),ytBar=document.getElementById("ytBar"),ytTrack=document.getElementById("ytTrack"),ytFill=document.getElementById("ytFill"),ytDot=document.getElementById("ytDot"),ytBuffered=document.getElementById("ytBuffered"),ytMiniLine=document.getElementById("ytMiniLine"),ytMiniFill=document.getElementById("ytMiniFill"),ytMiniBuffered=document.getElementById("ytMiniBuffered"),centerPlay=document.getElementById("centerPlay"),seeking=false,miniClosed=false,hideTimer=null;
-let currentQuality='mid';
+let currentQuality='low';
+let currentSpeed=1;
+function setSpeed(sp){ currentSpeed=sp; player.playbackRate=sp; document.getElementById("s1").className=sp===1?"on":""; document.getElementById("s15").className=sp===1.5?"on":""; document.getElementById("s2").className=sp===2?"on":""; player.play().catch(()=>{}); }
 function getQualityUrl(b, folderOverride){ let folder = folderOverride || currentFolder || ARCHIVE_FOLDERS[0]; if(!currentIsMovie) return "https://archive.org/download/"+folder+"/"+encodeURIComponent(b); if(currentQuality==='low'){ if(b.endsWith(".mp4")){ let f=b.replace(".mp4","_512kb.mp4"); if(window.allArchiveFiles&&window.allArchiveFiles.some(x=>x.name===f && x._folder===folder)) return "https://archive.org/download/"+folder+"/"+encodeURIComponent(f); } return "https://archive.org/download/"+folder+"/"+encodeURIComponent(b); } if(currentQuality==='high'){ return "https://archive.org/download/"+folder+"/"+encodeURIComponent(b); } if(b.endsWith(".mp4")){ let f=b.replace(".mp4","_512kb.mp4"); if(window.allArchiveFiles&&window.allArchiveFiles.some(x=>x.name===f && x._folder===folder)) return "https://archive.org/download/"+folder+"/"+encodeURIComponent(f); } return "https://archive.org/download/"+folder+"/"+encodeURIComponent(b); }
-function setQuality(q){ currentQuality=q; document.getElementById("qLow").className=q==='low'?"on":""; document.getElementById("qMid").className=q==='mid'?"on":""; document.getElementById("qHigh").className=q==='high'?"on":""; if(!currentBaseName) return; let t=player.currentTime||0; let wasPaused=player.paused; let u=getQualityUrl(currentBaseName, currentFolder); currentUrl=u; player.src=u; player.load(); player.addEventListener("loadedmetadata",function go(){player.currentTime=t;player.removeEventListener("loadedmetadata",go);if(!wasPaused) player.play().catch(()=>{});}); }
+function setQuality(q){ currentQuality=q; document.getElementById("qLow").className=q==='low'?"on":""; document.getElementById("qMid").className=q==='mid'?"on":""; document.getElementById("qHigh").className=q==='high'?"on":""; if(!currentBaseName) return; let t=player.currentTime||0; let wasPaused=player.paused; let u=getQualityUrl(currentBaseName, currentFolder); currentUrl=u; player.src=u; player.load(); player.addEventListener("loadedmetadata",function go(){player.currentTime=t;player.playbackRate=currentSpeed;player.removeEventListener("loadedmetadata",go);if(!wasPaused) player.play().catch(()=>{});}); }
 function downloadCurrent(){if(currentUrl)forceDownloadByUrl(currentUrl,currentName);}
 function forceDownloadByUrl(u,f){let a=document.createElement("a");a.href=u;a.download=f;a.target="_blank";document.body.appendChild(a);a.click();a.remove();}
 function showBar(){ytBar.classList.add("show");centerPlay.classList.add("show");ytMiniLine.style.opacity="0";clearTimeout(hideTimer);hideTimer=setTimeout(()=>{if(!player.paused&&!seeking){ytBar.classList.remove("show");centerPlay.classList.remove("show");ytMiniLine.style.opacity="1";}},3000);}
@@ -262,7 +234,7 @@ function toggleFullscreen(e){if(e)e.stopPropagation();keepScreenOn();if(document
 window.addEventListener("orientationchange",()=>{if(!currentUrl)return;setTimeout(()=>{if(Math.abs(window.orientation)===90){tryFullscreen();}else{exitFullscreen();}},300);});
 if(screen.orientation)screen.orientation.addEventListener("change",()=>{if(!currentUrl)return;if(screen.orientation.type.includes("landscape"))tryFullscreen();else exitFullscreen();});
 document.addEventListener("fullscreenchange",()=>{keepScreenOn();if(!document.fullscreenElement){try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock();}catch(e){}}});
-function openPlayer(title,enc,isM,size,fd){ keepScreenOn(); let base=decodeURIComponent(enc);currentBaseName=base;currentFolder=fd||ARCHIVE_FOLDERS[0];currentIsMovie=isM;currentName=title+(isM?".mp4":".mp3");miniClosed=false; let fast=getQualityUrl(base, currentFolder);currentUrl=fast; document.getElementById("playerTitleBelow").innerHTML="🔥 "+title+" - VJ Mande"; document.getElementById("playerMetaBelow").innerHTML="@VJ Mande • "+(size||"")+" • 🔆 Screen Tezikira"; pbox.style.display="block";pbox.classList.remove("mini"); player.pause(); player.src=fast; player.load(); player.play().catch(()=>{}); window.scrollTo({top:0,behavior:"smooth"}); refreshSocial(); applyFilter(); showBar(); }
+function openPlayer(title,enc,isM,size,fd){ keepScreenOn(); let base=decodeURIComponent(enc);currentBaseName=base;currentFolder=fd||ARCHIVE_FOLDERS[0];currentIsMovie=isM;currentName=title+(isM?".mp4":".mp3");miniClosed=false; let fast=getQualityUrl(base, currentFolder);currentUrl=fast; document.getElementById("playerTitleBelow").innerHTML="🔥 "+title+" - VJ Mande"; document.getElementById("playerMetaBelow").innerHTML="@VJ Mande • "+(size||"")+" • 🔆 Screen Tezikira"; pbox.style.display="block";pbox.classList.remove("mini"); player.pause(); player.src=fast; player.preload="auto"; player.playbackRate=currentSpeed; player.load(); player.play().catch(()=>{}); window.scrollTo({top:0,behavior:"smooth"}); refreshSocial(); applyFilter(); showBar(); }
 player.addEventListener("waiting",()=>{document.getElementById("loadingbox").style.display="block";});
 player.addEventListener("playing",()=>{keepScreenOn();document.getElementById("loadingbox").style.display="none";document.getElementById("miniPlay").innerHTML="⏸️";centerPlay.innerHTML="⏸️";showBar();});
 player.addEventListener("pause",()=>{document.getElementById("miniPlay").innerHTML="▶️";centerPlay.innerHTML="▶️";ytBar.classList.add("show");centerPlay.classList.add("show");ytMiniLine.style.opacity="0";});
